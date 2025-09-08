@@ -1,0 +1,83 @@
+/* Убираем отступы у тела сайта */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Убираем прокрутку */
+}
+
+/* ФОН САЙТА - ЛОКАЛЬНАЯ КАРТИНКА ОСЕННЕГО ЛЕСА */
+body {
+    background: url('forest-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Затемнение фона для лучшей читаемости текста */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Темная подложка */
+    z-index: -1;
+}
+
+/* Стили для основного контента */
+.content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 3.5em;
+    color: #ff8a00; /* Яркий осенний оранжевый */
+    margin-bottom: 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.photo {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 6px solid #ff8a00;
+    box-shadow: 0 0 30px rgba(255, 138, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 138, 0, 0.8);
+}
+
+/* Падающие осенние листья */
+.leaf {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
